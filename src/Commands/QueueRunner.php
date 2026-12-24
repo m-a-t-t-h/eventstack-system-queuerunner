@@ -1,15 +1,9 @@
 <?php namespace Matth\EventStack\System\QueueRunner\Commands;
 
-use Exception;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Artisan;
-use Matth\EventStack\Common\Services\EventStack;
 use Matth\EventStack\Common\Services\RabbitMq\Queue;
 use Matth\EventStack\Common\Services\ArtisanListener;
-use Matth\EventStack\Common\Exceptions\RuntimeExceeded;
-use Matth\EventStack\Common\Exceptions\ShutdownService;
 use Matth\EventStack\System\QueueRunner\QueueRunnerGuids;
-use Matth\EventStack\Common\Exceptions\InvalidPlacementException;
 
 class QueueRunner extends ArtisanListener
 {
@@ -30,10 +24,7 @@ class QueueRunner extends ArtisanListener
         $this->listen_timeout = $this->option("timeout");
     }
 
-    private function eventloop()
-    {
-        print __METHOD__ . "\n";
-    }
+    private function eventloop() {}
 
     public function onMessage(array $headers, mixed $payload, string $hostname) {}
 
@@ -52,6 +43,6 @@ class QueueRunner extends ArtisanListener
         //
         Artisan::call("queue:work", ["--queue" => $job_queue, "--max-time" => $this->listen_timeout]);
 
-        return false;
+        return FALSE;
     }
 }
