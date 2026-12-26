@@ -12,12 +12,11 @@ class QueueRunner extends ArtisanListener
 
     protected $signature = "eventstack:system:queuerunner {--timeout=20}";
     //
-    public string $service_name = "queuerunner";
+    public string $service_name = "queuerunner-main";
     //
     public string $hostname;
     public string $stream;
     public Queue  $source;
-
 
     public function init()
     {
