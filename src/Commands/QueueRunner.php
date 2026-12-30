@@ -31,8 +31,6 @@ class QueueRunner extends ArtisanListener
     {
         $job_queue = "default";
 
-        self::printpid("queuerunner running for {$this->listen_timeout}s");
-
         // ---- There appears to be no way to prevent the queue:work command overriding the already set
         //      signal handlers and intercepting SIGINT/SIGTERM and handling them itself - but because
         //      we're inside the outer loop which does the service placement checks, those are respected
